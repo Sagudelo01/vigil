@@ -6,6 +6,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Web interface (`apps/web`), a Next.js app that reuses the analysis core.
+  Paste or upload a file, or analyze a public GitHub repository, then review a
+  severity summary, filterable findings, and a code viewer that marks each line.
+- `analyzeContent` in the core, a single in-memory analysis path shared by the
+  CLI and the web app.
+- API safeguards: zod validation, size and file-count limits, a basic
+  per-client rate limit, and clear error handling. Submitted code is never
+  stored or executed.
+
+### Changed
+
+- Restructured the project into a pnpm workspace with `packages/core` and
+  `apps/web`. The published core package is now `@vigil/core`; the `vigil`
+  command-line tool is unchanged.
+- Updated CI to lint, typecheck, test, and build both packages.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

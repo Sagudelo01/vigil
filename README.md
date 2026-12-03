@@ -8,6 +8,9 @@ files, builds an abstract syntax tree, and runs a set of rules that look for
 security problems and common bugs. It reports each issue with a file, a
 position, the offending snippet, and a suggested fix.
 
+It ships as a command-line tool and as a web interface. Both share the same
+analysis core, so a rule is written once and used everywhere.
+
 ## Why
 
 Many defects are visible in the code itself: a password written as a string
@@ -20,22 +23,22 @@ Vigil is intentionally small and dependency-light. The analysis is syntactic:
 each file is parsed on its own, without a type checker or module resolution, so
 a run is fast and needs no build step.
 
-## Installation
+## Repository layout
 
-Vigil targets Node.js 20 or newer and uses pnpm.
+Vigil is a pnpm workspace with two packages:
 
-```bash
-pnpm add -D vigil
-```
-
-To work on Vigil itself:
+- `packages/core` is the analyzer and the `vigil` command-line tool.
+- `apps/web` is a Next.js interface that reuses the core.
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-## Usage
+Vigil targets Node.js 20 or newer. Run `pnpm -r test` to run every test and
+`pnpm -r lint` to lint both packages.
+
+## Command line
 
 ```bash
 vigil analyze src
@@ -85,6 +88,32 @@ optional.
   (`node_modules`, `dist`, `build`, `coverage`, `.git`).
 - `rules` enables or disables a rule and overrides its severity, keyed by id.
 
+## Web interface
+
+The web app runs the same analysis in the browser-facing server. Paste or
+upload a file, or point it at a public GitHub repository, and review the
+findings with a severity summary, filters, and a code viewer that marks each
+offending line.
+
+![Vigil web interface with the findings list and code viewer](docs/screenshots/web-findings.jpg)
+
+Run it locally from the repository root:
+
+```bash
+pnpm --filter @vigil/core build
+pnpm --filter @vigil/web dev
+```
+
+The app is a standard Next.js project under `apps/web` and deploys to Vercel
+with that directory as the project root. Set an optional `GITHUB_TOKEN`
+environment variable to raise the GitHub API rate limit for repository mode.
+
+The server never executes analyzed code. Requests are validated with zod and
+bounded by size and file-count limits, a basic per-client rate limit guards the
+API, and submitted code is analyzed in memory and never stored. Repository
+mode downloads only JavaScript and TypeScript files and reports clear errors
+when a repository is missing or the GitHub rate limit is reached.
+
 ## Rules
 
 | Id                     | Default severity | Description                                         |
@@ -120,6 +149,12 @@ Vigil is built from independent modules with narrow interfaces:
 
 Findings flow in one direction: parser to engine to reporter. Adding a rule
 means adding one file and registering it; nothing else changes.
+
+The core exposes `analyzeContent`, which analyzes in-memory sources. The CLI
+reads files from disk and delegates to it, and the web app passes pasted or
+downloaded sources to the same function, so there is a single analysis path.
+The web app adds only a thin layer around it: input validation, GitHub
+fetching, rate limiting, and the user interface. It never reimplements a rule.
 
 ## Roadmap
 
