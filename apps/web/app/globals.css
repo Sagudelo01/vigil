@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+
+  --surface: 255 255 255;
+  --surface-raised: 247 248 250;
+  --edge: 224 227 233;
+  --content: 23 27 33;
+  --content-muted: 95 102 114;
+  --brand: 67 97 238;
+  --danger: 200 40 56;
+  --warn: 168 110 6;
+  --note: 41 98 198;
+}
+
+:root.dark {
+  --surface: 13 16 21;
+  --surface-raised: 20 24 31;
+  --edge: 39 45 54;
+  --content: 227 231 237;
+  --content-muted: 141 149 161;
+  --brand: 124 148 255;
+  --danger: 243 108 122;
+  --warn: 226 173 74;
+  --note: 120 162 247;
+}
+
+* {
+  border-color: rgb(var(--edge));
+}
+
+body {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--content));
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 2px;
+}
