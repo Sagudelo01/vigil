@@ -1,0 +1,7 @@
+{
+  "failOn": "error",
+  "ignore": ["tests/fixtures"],
+  "rules": {
+    "no-console-log": { "enabled": true, "severity": "info" }
+  }
+}
