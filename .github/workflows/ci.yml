@@ -28,14 +28,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Build core
+        run: pnpm --filter @vigil/core build
+
       - name: Lint
-        run: pnpm lint
+        run: pnpm -r lint
 
       - name: Typecheck
-        run: pnpm typecheck
+        run: pnpm -r typecheck
 
-      - name: Test with coverage
-        run: pnpm test:coverage
+      - name: Test core with coverage
+        run: pnpm --filter @vigil/core test:coverage
 
-      - name: Build
-        run: pnpm build
+      - name: Test web
+        run: pnpm --filter @vigil/web test
+
+      - name: Build web
+        run: pnpm --filter @vigil/web build
