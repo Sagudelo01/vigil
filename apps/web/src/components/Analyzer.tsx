@@ -162,7 +162,7 @@ export function Analyzer() {
             type="button"
             onClick={analyze}
             disabled={loading || !canSubmit}
-            className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-opacity disabled:opacity-50"
+            className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-opacity disabled:opacity-50"
           >
             {loading ? 'Analyzing…' : 'Analyze'}
           </button>

@@ -16,6 +16,7 @@ const config: Config = {
           muted: 'rgb(var(--content-muted) / <alpha-value>)',
         },
         brand: 'rgb(var(--brand) / <alpha-value>)',
+        'on-brand': 'rgb(var(--brand-contrast) / <alpha-value>)',
         danger: 'rgb(var(--danger) / <alpha-value>)',
         warn: 'rgb(var(--warn) / <alpha-value>)',
         note: 'rgb(var(--note) / <alpha-value>)',

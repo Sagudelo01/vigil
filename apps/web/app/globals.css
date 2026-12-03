@@ -5,27 +5,29 @@
 :root {
   --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
 
-  --surface: 255 255 255;
-  --surface-raised: 247 248 250;
-  --edge: 224 227 233;
-  --content: 23 27 33;
-  --content-muted: 95 102 114;
-  --brand: 67 97 238;
-  --danger: 200 40 56;
-  --warn: 168 110 6;
-  --note: 41 98 198;
+  --surface: 247 246 241;
+  --surface-raised: 239 238 231;
+  --edge: 214 212 202;
+  --content: 38 38 33;
+  --content-muted: 115 103 90;
+  --brand: 62 90 74;
+  --brand-contrast: 245 246 242;
+  --danger: 162 62 44;
+  --warn: 138 104 28;
+  --note: 56 88 104;
 }
 
 :root.dark {
-  --surface: 13 16 21;
-  --surface-raised: 20 24 31;
-  --edge: 39 45 54;
-  --content: 227 231 237;
-  --content-muted: 141 149 161;
-  --brand: 124 148 255;
-  --danger: 243 108 122;
-  --warn: 226 173 74;
-  --note: 120 162 247;
+  --surface: 38 38 33;
+  --surface-raised: 47 47 41;
+  --edge: 69 68 59;
+  --content: 231 230 221;
+  --content-muted: 169 163 152;
+  --brand: 157 183 160;
+  --brand-contrast: 31 42 36;
+  --danger: 224 137 111;
+  --warn: 216 177 102;
+  --note: 127 167 188;
 }
 
 * {
