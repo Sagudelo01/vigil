@@ -135,7 +135,7 @@ export function Analyzer() {
               onChange={(event) => setCode(event.target.value)}
               spellCheck={false}
               placeholder="Paste JavaScript or TypeScript here"
-              className="h-72 w-full resize-y rounded-md border border-edge bg-surface p-3 font-mono text-sm text-content"
+              className="h-72 w-full resize-y rounded-md border border-edge bg-surface p-3 font-mono text-sm text-content placeholder:text-content-muted"
             />
           </div>
         ) : (

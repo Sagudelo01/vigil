@@ -18,11 +18,11 @@
 }
 
 :root.dark {
-  --surface: 38 38 33;
-  --surface-raised: 47 47 41;
-  --edge: 69 68 59;
-  --content: 231 230 221;
-  --content-muted: 169 163 152;
+  --surface: 30 30 26;
+  --surface-raised: 39 39 34;
+  --edge: 72 71 62;
+  --content: 240 238 230;
+  --content-muted: 193 187 174;
   --brand: 157 183 160;
   --brand-contrast: 31 42 36;
   --danger: 224 137 111;
