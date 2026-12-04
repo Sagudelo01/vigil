@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `no-sql-concatenation` no longer flags strings that merely contain a SQL
+  keyword, such as a `className` with `select-none`. It now requires a real
+  statement structure (a command plus its clause) and ignores JSX.
+
 ### Added
 
 - Web interface (`apps/web`), a Next.js app that reuses the analysis core.
