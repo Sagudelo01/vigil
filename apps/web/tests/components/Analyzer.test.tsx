@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderWithI18n as render } from '../render';
 import { Analyzer } from '@/components/Analyzer';
 import type { AnalyzeResponse } from '@/lib/types';
 
