@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "bin": {
-    "vigil": "./dist/cli.js"
+    "vigil": "dist/cli.js"
   },
   "files": [
     "dist",
