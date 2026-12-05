@@ -2,8 +2,10 @@
 
 import { useRef, useState, type ChangeEvent } from 'react';
 import { LIMITS, hasSourceExtension } from '@/lib/limits';
-import type { AnalyzeResponse } from '@/lib/types';
+import type { AnalyzeResponse, ApiError } from '@/lib/types';
+import { useI18n } from '@/i18n';
 import { Results } from './Results';
+import { ResultsSkeleton } from './ResultsSkeleton';
 
 type Mode = 'content' | 'github';
 
@@ -22,6 +24,7 @@ function render(rows) {
 `;
 
 export function Analyzer() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<Mode>('content');
   const [code, setCode] = useState('');
   const [filename, setFilename] = useState('input.ts');
@@ -35,11 +38,11 @@ export function Analyzer() {
     const file = event.target.files?.[0];
     if (!file) return;
     if (!hasSourceExtension(file.name)) {
-      setError('Upload a JavaScript or TypeScript file.');
+      setError(t.errors.uploadType);
       return;
     }
     if (file.size > LIMITS.maxFileBytes) {
-      setError('That file is larger than the size limit.');
+      setError(t.errors.uploadSize);
       return;
     }
     void file.text().then((text) => {
@@ -47,6 +50,13 @@ export function Analyzer() {
       setFilename(file.name);
       setError(null);
     });
+  };
+
+  const resolveApiError = (json: ApiError): string => {
+    if (json.code && json.code in t.errors.byCode) {
+      return t.errors.byCode[json.code as keyof typeof t.errors.byCode];
+    }
+    return json.error ?? t.errors.generic;
   };
 
   const analyze = async () => {
@@ -62,12 +72,12 @@ export function Analyzer() {
       });
       const json = await response.json();
       if (!response.ok) {
-        setError(json.error ?? 'Something went wrong.');
+        setError(resolveApiError(json as ApiError));
         return;
       }
       setData(json as AnalyzeResponse);
     } catch {
-      setError('Could not reach the analyzer. Try again.');
+      setError(t.errors.network);
     } finally {
       setLoading(false);
     }
@@ -80,101 +90,100 @@ export function Analyzer() {
       <div className="rounded-xl border border-edge bg-surface-raised p-4 sm:p-5">
         <div role="tablist" aria-label="Input mode" className="mb-4 flex gap-1">
           <ModeTab current={mode} value="content" onSelect={setMode}>
-            Paste or upload
+            {t.nav.paste}
           </ModeTab>
           <ModeTab current={mode} value="github" onSelect={setMode}>
-            GitHub repository
+            {t.nav.github}
           </ModeTab>
         </div>
 
-        {mode === 'content' ? (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="filename" className="text-xs text-content-muted">
-                File name
+        <div key={mode} className="motion-fade" role="tabpanel">
+          {mode === 'content' ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <label htmlFor="filename" className="text-xs text-content-muted">
+                  {t.form.fileName}
+                </label>
+                <input
+                  id="filename"
+                  value={filename}
+                  onChange={(event) => setFilename(event.target.value)}
+                  className="rounded-md border border-edge bg-surface px-2 py-1 text-sm text-content transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInput.current?.click()}
+                  className="rounded-md border border-edge px-3 py-1 text-sm text-content-muted transition-colors hover:text-content active:scale-[0.97]"
+                >
+                  {t.form.upload}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCode(EXAMPLE);
+                    setFilename('example.ts');
+                  }}
+                  className="text-sm text-brand hover:underline"
+                >
+                  {t.form.loadExample}
+                </button>
+                <input
+                  ref={fileInput}
+                  type="file"
+                  accept=".ts,.tsx,.js,.jsx,.mts,.cts,.mjs,.cjs"
+                  onChange={onUpload}
+                  className="sr-only"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              </div>
+              <label htmlFor="code" className="sr-only">
+                {t.form.codeLabel}
               </label>
-              <input
-                id="filename"
-                value={filename}
-                onChange={(event) => setFilename(event.target.value)}
-                className="rounded-md border border-edge bg-surface px-2 py-1 text-sm text-content"
-              />
-              <button
-                type="button"
-                onClick={() => fileInput.current?.click()}
-                className="rounded-md border border-edge px-3 py-1 text-sm text-content-muted hover:text-content"
-              >
-                Upload file
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setCode(EXAMPLE);
-                  setFilename('example.ts');
-                }}
-                className="text-sm text-brand hover:underline"
-              >
-                Load example
-              </button>
-              <input
-                ref={fileInput}
-                type="file"
-                accept=".ts,.tsx,.js,.jsx,.mts,.cts,.mjs,.cjs"
-                onChange={onUpload}
-                className="sr-only"
-                aria-hidden="true"
-                tabIndex={-1}
+              <textarea
+                id="code"
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                spellCheck={false}
+                placeholder={t.form.codePlaceholder}
+                className="h-72 w-full resize-y rounded-md border border-edge bg-surface p-3 font-mono text-sm text-content transition-colors placeholder:text-content-muted"
               />
             </div>
-            <label htmlFor="code" className="sr-only">
-              Source code
-            </label>
-            <textarea
-              id="code"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              spellCheck={false}
-              placeholder="Paste JavaScript or TypeScript here"
-              className="h-72 w-full resize-y rounded-md border border-edge bg-surface p-3 font-mono text-sm text-content placeholder:text-content-muted"
-            />
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <label htmlFor="repo" className="text-xs text-content-muted">
-              Public repository URL
-            </label>
-            <input
-              id="repo"
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              placeholder="https://github.com/owner/repo"
-              className="w-full rounded-md border border-edge bg-surface px-3 py-2 text-sm text-content"
-            />
-            <p className="text-xs text-content-muted">
-              Up to {LIMITS.maxFiles} JavaScript and TypeScript files are downloaded and analyzed.
-              The code is never run or stored.
-            </p>
-          </div>
-        )}
+          ) : (
+            <div className="space-y-2">
+              <label htmlFor="repo" className="text-xs text-content-muted">
+                {t.form.repoLabel}
+              </label>
+              <input
+                id="repo"
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+                placeholder="https://github.com/owner/repo"
+                className="w-full rounded-md border border-edge bg-surface px-3 py-2 text-sm text-content transition-colors"
+              />
+              <p className="text-xs text-content-muted">{t.form.repoHelp(LIMITS.maxFiles)}</p>
+            </div>
+          )}
+        </div>
 
         <div className="mt-4 flex items-center gap-3">
           <button
             type="button"
             onClick={analyze}
             disabled={loading || !canSubmit}
-            className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-opacity disabled:opacity-50"
+            className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:hover:brightness-100"
           >
-            {loading ? 'Analyzing…' : 'Analyze'}
+            {loading ? t.action.analyzing : t.action.analyze}
           </button>
           {error && (
-            <p role="alert" className="text-sm text-danger">
+            <p role="alert" className="motion-fade text-sm text-danger">
               {error}
             </p>
           )}
         </div>
       </div>
 
-      {data && <Results data={data} />}
+      {loading ? <ResultsSkeleton /> : data && <Results data={data} />}
     </div>
   );
 }
@@ -197,7 +206,7 @@ function ModeTab({
       role="tab"
       aria-selected={selected}
       onClick={() => onSelect(value)}
-      className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+      className={`rounded-md px-3 py-1.5 text-sm transition-colors active:scale-[0.97] ${
         selected ? 'bg-brand/10 text-content' : 'text-content-muted hover:text-content'
       }`}
     >

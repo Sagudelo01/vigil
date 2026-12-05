@@ -1,4 +1,7 @@
+'use client';
+
 import type { Finding } from '@vigil/core';
+import { translateFinding, useI18n } from '@/i18n';
 import { SeverityBadge } from './SeverityBadge';
 import { CodeViewer } from './CodeViewer';
 
@@ -8,8 +11,11 @@ interface FindingCardProps {
 }
 
 export function FindingCard({ finding, source }: FindingCardProps) {
+  const { t, lang } = useI18n();
+  const { message, suggestion } = translateFinding(finding, lang);
+
   return (
-    <article className="rounded-lg border border-edge bg-surface-raised p-4">
+    <article className="rounded-lg border border-edge bg-surface-raised p-4 transition-colors hover:border-content-muted/60">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <SeverityBadge severity={finding.severity} />
         <span className="font-mono text-xs text-content-muted">{finding.ruleId}</span>
@@ -18,7 +24,7 @@ export function FindingCard({ finding, source }: FindingCardProps) {
         </span>
       </div>
 
-      <p className="mt-2 text-sm text-content">{finding.message}</p>
+      <p className="mt-2 text-sm text-content">{message}</p>
 
       {source ? (
         <div className="mt-3">
@@ -32,9 +38,9 @@ export function FindingCard({ finding, source }: FindingCardProps) {
         )
       )}
 
-      {finding.suggestion && (
+      {suggestion && (
         <p className="mt-3 text-sm text-content-muted">
-          <span className="font-medium text-brand">Fix</span> {finding.suggestion}
+          <span className="font-medium text-brand">{t.finding.fix}</span> {suggestion}
         </p>
       )}
     </article>

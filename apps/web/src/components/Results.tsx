@@ -3,12 +3,15 @@
 import { useMemo, useState } from 'react';
 import type { Severity } from '@vigil/core';
 import type { AnalyzeResponse } from '@/lib/types';
+import { useI18n } from '@/i18n';
 import { SeverityBadge } from './SeverityBadge';
 import { FindingCard } from './FindingCard';
+import { CountUp } from './CountUp';
 
 const SEVERITIES: Severity[] = ['error', 'warning', 'info'];
 
 export function Results({ data }: { data: AnalyzeResponse }) {
+  const { t } = useI18n();
   const { result, sources } = data;
   const [active, setActive] = useState<Set<Severity>>(new Set(SEVERITIES));
   const [rule, setRule] = useState<string>('all');
@@ -43,30 +46,30 @@ export function Results({ data }: { data: AnalyzeResponse }) {
   return (
     <section aria-label="Analysis results" className="space-y-5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Files" value={result.filesAnalyzed} />
-        <Stat label="Errors" value={result.counts.error} tone="text-danger" />
-        <Stat label="Warnings" value={result.counts.warning} tone="text-warn" />
-        <Stat label="Info" value={result.counts.info} tone="text-note" />
+        <Stat label={t.stats.files} value={result.filesAnalyzed} index={0} />
+        <Stat label={t.stats.errors} value={result.counts.error} tone="text-danger" index={1} />
+        <Stat label={t.stats.warnings} value={result.counts.warning} tone="text-warn" index={2} />
+        <Stat label={t.stats.info} value={result.counts.info} tone="text-note" index={3} />
       </div>
 
       {total === 0 ? (
-        <p className="rounded-lg border border-edge bg-surface-raised p-4 text-sm text-content">
-          No issues found across {result.filesAnalyzed} file(s).
+        <p className="motion-rise rounded-lg border border-edge bg-surface-raised p-4 text-sm text-content">
+          {t.results.clean(result.filesAnalyzed)}
         </p>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex gap-2" role="group" aria-label="Filter by severity">
+          <div className="motion-rise flex flex-wrap items-center gap-3">
+            <div className="flex gap-2" role="group" aria-label={t.results.filterSeverity}>
               {SEVERITIES.map((severity) => (
                 <button
                   key={severity}
                   type="button"
                   aria-pressed={active.has(severity)}
                   onClick={() => toggleSeverity(severity)}
-                  className={`rounded-md border px-2.5 py-1 text-xs transition-colors ${
+                  className={`rounded-md border px-2.5 py-1 text-xs transition-all active:scale-[0.97] ${
                     active.has(severity)
                       ? 'border-brand bg-brand/10 text-content'
-                      : 'border-edge text-content-muted'
+                      : 'border-edge text-content-muted hover:text-content'
                   }`}
                 >
                   <SeverityBadge severity={severity} />
@@ -76,13 +79,13 @@ export function Results({ data }: { data: AnalyzeResponse }) {
             </div>
 
             <label className="ml-auto flex items-center gap-2 text-xs text-content-muted">
-              Rule
+              {t.results.rule}
               <select
                 value={rule}
                 onChange={(event) => setRule(event.target.value)}
-                className="rounded-md border border-edge bg-surface-raised px-2 py-1 text-content"
+                className="rounded-md border border-edge bg-surface-raised px-2 py-1 text-content transition-colors"
               >
-                <option value="all">All rules</option>
+                <option value="all">{t.results.allRules}</option>
                 {presentRules.map(([id, count]) => (
                   <option key={id} value={id}>
                     {id} ({count})
@@ -93,11 +96,15 @@ export function Results({ data }: { data: AnalyzeResponse }) {
           </div>
 
           {filtered.length === 0 ? (
-            <p className="text-sm text-content-muted">No findings match the current filters.</p>
+            <p className="text-sm text-content-muted">{t.results.noMatch}</p>
           ) : (
             <ul className="space-y-3">
               {filtered.map((finding, index) => (
-                <li key={`${finding.ruleId}-${finding.file}-${finding.line}-${index}`}>
+                <li
+                  key={`${finding.ruleId}-${finding.file}-${finding.line}-${index}`}
+                  className="motion-rise"
+                  style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
+                >
                   <FindingCard finding={finding} source={sources[finding.file]} />
                 </li>
               ))}
@@ -109,10 +116,25 @@ export function Results({ data }: { data: AnalyzeResponse }) {
   );
 }
 
-function Stat({ label, value, tone }: { label: string; value: number; tone?: string }) {
+function Stat({
+  label,
+  value,
+  tone,
+  index,
+}: {
+  label: string;
+  value: number;
+  tone?: string;
+  index: number;
+}) {
   return (
-    <div className="rounded-lg border border-edge bg-surface-raised p-3">
-      <div className={`text-2xl font-semibold ${tone ?? 'text-content'}`}>{value}</div>
+    <div
+      className="motion-rise rounded-lg border border-edge bg-surface-raised p-3"
+      style={{ animationDelay: `${index * 55}ms` }}
+    >
+      <div className={`text-2xl font-semibold tabular-nums ${tone ?? 'text-content'}`}>
+        <CountUp value={value} />
+      </div>
       <div className="text-xs uppercase tracking-wide text-content-muted">{label}</div>
     </div>
   );

@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useI18n } from '@/i18n';
 
 type Theme = 'light' | 'dark';
 
 export function ThemeToggle() {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
@@ -22,14 +24,16 @@ export function ThemeToggle() {
     }
   };
 
+  const label = theme === 'dark' ? t.theme.toLight : t.theme.toDark;
+
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-      className="rounded-md border border-edge bg-surface-raised px-3 py-1.5 text-sm text-content-muted transition-colors hover:text-content"
+      aria-label={t.theme.aria(label)}
+      className="rounded-md border border-edge bg-surface-raised px-3 py-1.5 text-sm text-content-muted transition-colors hover:text-content active:scale-[0.97]"
     >
-      {theme === 'dark' ? 'Light' : 'Dark'}
+      {label}
     </button>
   );
 }

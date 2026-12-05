@@ -1,4 +1,7 @@
+'use client';
+
 import type { Severity } from '@vigil/core';
+import { useI18n } from '@/i18n';
 
 const STYLES: Record<Severity, string> = {
   error: 'bg-danger/15 text-danger',
@@ -7,11 +10,12 @@ const STYLES: Record<Severity, string> = {
 };
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
+  const { t } = useI18n();
   return (
     <span
       className={`inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium uppercase tracking-wide ${STYLES[severity]}`}
     >
-      {severity}
+      {t.severity[severity]}
     </span>
   );
 }
