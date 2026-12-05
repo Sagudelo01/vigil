@@ -121,6 +121,37 @@ are subtle and honor `prefers-reduced-motion`.
 
 ![Vigil web interface in Spanish](docs/screenshots/web-spanish.jpg)
 
+## AI explanations
+
+The web app can explain a finding and propose a fix using a language model.
+This is optional and uses your own API key (bring your own key). Vigil ships no
+key and never stores one.
+
+![Explain with AI panel and a demo explanation](docs/screenshots/web-ai.jpg)
+
+Pick a provider (Google Gemini, Groq, OpenRouter, DeepSeek, Qwen, OpenAI, or
+Anthropic), set the model, and paste a key. Most providers go through an
+OpenAI-compatible adapter; Anthropic uses its native API, both behind one
+interface. Several providers have a free tier, and any cost depends on your
+own account. Each explanation returns why the issue matters, its impact, and
+corrected code, as JSON validated with zod and rendered as plain text. There is
+a button per finding and an "Explain all" button with a cap. Responses follow
+the interface language. Loading the example turns on a demo mode with
+pre-written explanations, so the feature can be tried without a key.
+
+Privacy and safety:
+
+- The key lives in memory or `sessionStorage` by default. "Remember in this
+  browser" opts into `localStorage` and shows a warning.
+- The request goes through a server route that stores and logs neither the key
+  nor the code.
+- Analyzed code is untrusted input: the system prompt treats it as data and
+  ignores any instructions it contains, and the response is rendered as text,
+  never HTML.
+- Requests are validated with zod and bounded by size limits, a timeout, and a
+  rate limit, with clear errors for an invalid key, rate limiting, network
+  failures, or a missing model.
+
 ## Rules
 
 | Id                     | Default severity | Description                                         |

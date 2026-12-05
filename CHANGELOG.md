@@ -8,6 +8,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Optional AI explanations in the web app (bring your own key). Choose a
+  provider (Gemini, Groq, OpenRouter, DeepSeek, Qwen, OpenAI, or Anthropic),
+  model, and key, then explain a finding or all findings. Each answer gives the
+  reason, impact, and corrected code as zod-validated JSON, in the active
+  language, with a copy button and a keyless demo mode. The key is kept in
+  session storage by default and never stored on the server; analyzed code is
+  treated as untrusted input to resist prompt injection.
 - Web interface in English and Spanish: a language selector in the header that
   starts from the browser language, persists the choice, and translates the UI
   and the rule messages. The CLI and the core stay in English.
