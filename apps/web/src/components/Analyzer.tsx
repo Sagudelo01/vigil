@@ -32,6 +32,7 @@ export function Analyzer() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<AnalyzeResponse | null>(null);
+  const [demo, setDemo] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const onUpload = (event: ChangeEvent<HTMLInputElement>) => {
@@ -60,6 +61,7 @@ export function Analyzer() {
   };
 
   const analyze = async () => {
+    const isDemo = mode === 'content' && code === EXAMPLE;
     setLoading(true);
     setError(null);
     setData(null);
@@ -76,6 +78,7 @@ export function Analyzer() {
         return;
       }
       setData(json as AnalyzeResponse);
+      setDemo(isDemo);
     } catch {
       setError(t.errors.network);
     } finally {
@@ -183,7 +186,7 @@ export function Analyzer() {
         </div>
       </div>
 
-      {loading ? <ResultsSkeleton /> : data && <Results data={data} />}
+      {loading ? <ResultsSkeleton /> : data && <Results data={data} demo={demo} />}
     </div>
   );
 }

@@ -7,14 +7,23 @@ import { useI18n } from '@/i18n';
 import { SeverityBadge } from './SeverityBadge';
 import { FindingCard } from './FindingCard';
 import { CountUp } from './CountUp';
+import { ExplainPanel } from './ai/ExplainPanel';
+import { useAiConfig } from './ai/AiConfigContext';
+import { findingKey, useExplanations } from './ai/useExplanations';
 
 const SEVERITIES: Severity[] = ['error', 'warning', 'info'];
+const MAX_EXPLAIN_ALL = 10;
 
-export function Results({ data }: { data: AnalyzeResponse }) {
+export function Results({ data, demo = false }: { data: AnalyzeResponse; demo?: boolean }) {
   const { t } = useI18n();
   const { result, sources } = data;
+  const { apiKey } = useAiConfig();
+  const { states, explain } = useExplanations(demo);
   const [active, setActive] = useState<Set<Severity>>(new Set(SEVERITIES));
   const [rule, setRule] = useState<string>('all');
+  const [explainingAll, setExplainingAll] = useState(false);
+
+  const canExplain = demo || apiKey.trim().length > 0;
 
   const presentRules = useMemo(() => {
     const counts = new Map<string, number>();
@@ -41,6 +50,14 @@ export function Results({ data }: { data: AnalyzeResponse }) {
     });
   };
 
+  const explainAll = async () => {
+    setExplainingAll(true);
+    for (const finding of filtered.slice(0, MAX_EXPLAIN_ALL)) {
+      await explain(finding, sources[finding.file]);
+    }
+    setExplainingAll(false);
+  };
+
   const total = result.findings.length;
 
   return (
@@ -58,6 +75,8 @@ export function Results({ data }: { data: AnalyzeResponse }) {
         </p>
       ) : (
         <>
+          <ExplainPanel />
+
           <div className="motion-rise flex flex-wrap items-center gap-3">
             <div className="flex gap-2" role="group" aria-label={t.results.filterSeverity}>
               {SEVERITIES.map((severity) => (
@@ -78,6 +97,17 @@ export function Results({ data }: { data: AnalyzeResponse }) {
               ))}
             </div>
 
+            {canExplain && (
+              <button
+                type="button"
+                onClick={explainAll}
+                disabled={explainingAll}
+                className="rounded-md border border-edge px-2.5 py-1 text-xs text-content-muted transition-colors hover:text-content active:scale-[0.97] disabled:opacity-60"
+              >
+                {explainingAll ? t.ai.explaining : t.ai.explainAll}
+              </button>
+            )}
+
             <label className="ml-auto flex items-center gap-2 text-xs text-content-muted">
               {t.results.rule}
               <select
@@ -95,19 +125,31 @@ export function Results({ data }: { data: AnalyzeResponse }) {
             </label>
           </div>
 
+          {!canExplain && <p className="text-xs text-content-muted">{t.ai.needKey}</p>}
+
           {filtered.length === 0 ? (
             <p className="text-sm text-content-muted">{t.results.noMatch}</p>
           ) : (
             <ul className="space-y-3">
-              {filtered.map((finding, index) => (
-                <li
-                  key={`${finding.ruleId}-${finding.file}-${finding.line}-${index}`}
-                  className="motion-rise"
-                  style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
-                >
-                  <FindingCard finding={finding} source={sources[finding.file]} />
-                </li>
-              ))}
+              {filtered.map((finding, index) => {
+                const key = findingKey(finding);
+                return (
+                  <li
+                    key={`${key}-${index}`}
+                    className="motion-rise"
+                    style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
+                  >
+                    <FindingCard
+                      finding={finding}
+                      source={sources[finding.file]}
+                      demo={demo}
+                      canExplain={canExplain}
+                      explainState={states[key]}
+                      onExplain={() => explain(finding, sources[finding.file])}
+                    />
+                  </li>
+                );
+              })}
             </ul>
           )}
         </>

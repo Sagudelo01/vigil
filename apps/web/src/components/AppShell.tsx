@@ -4,11 +4,14 @@ import { I18nProvider, useI18n } from '@/i18n';
 import { Analyzer } from './Analyzer';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageToggle } from './LanguageToggle';
+import { AiConfigProvider } from './ai/AiConfigContext';
 
 export function AppShell() {
   return (
     <I18nProvider>
-      <AppContent />
+      <AiConfigProvider>
+        <AppContent />
+      </AiConfigProvider>
     </I18nProvider>
   );
 }
