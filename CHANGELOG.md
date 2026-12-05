@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Web interface in English and Spanish: a language selector in the header that
+  starts from the browser language, persists the choice, and translates the UI
+  and the rule messages. The CLI and the core stay in English.
+- Subtle, professional animations: staggered entrance for the summary and
+  findings, animated counters, a loading skeleton, and tab, filter, and theme
+  transitions, all honoring `prefers-reduced-motion`.
+
 ### Fixed
 
 - `no-sql-concatenation` no longer flags strings that merely contain a SQL

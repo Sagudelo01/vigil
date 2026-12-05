@@ -114,6 +114,13 @@ API, and submitted code is analyzed in memory and never stored. Repository
 mode downloads only JavaScript and TypeScript files and reports clear errors
 when a repository is missing or the GitHub rate limit is reached.
 
+The interface is available in English and Spanish. It starts in the language of
+the browser, remembers the choice, and translates the UI along with the rule
+messages; the CLI and the core stay in English. Entrance and loading animations
+are subtle and honor `prefers-reduced-motion`.
+
+![Vigil web interface in Spanish](docs/screenshots/web-spanish.jpg)
+
 ## Rules
 
 | Id                     | Default severity | Description                                         |
