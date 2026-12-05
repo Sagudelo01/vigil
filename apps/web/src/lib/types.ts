@@ -1,4 +1,4 @@
-import type { AnalysisResult, Severity } from '@vigil/core';
+import type { AnalysisResult, Severity } from '@sagudelo01/vigil';
 
 export interface RuleMeta {
   id: string;

@@ -32,7 +32,7 @@ jobs:
         run: pnpm format:check
 
       - name: Build core
-        run: pnpm --filter @vigil/core build
+        run: pnpm --filter @sagudelo01/vigil build
 
       - name: Lint
         run: pnpm -r lint
@@ -41,7 +41,7 @@ jobs:
         run: pnpm -r typecheck
 
       - name: Test core with coverage
-        run: pnpm --filter @vigil/core test:coverage
+        run: pnpm --filter @sagudelo01/vigil test:coverage
 
       - name: Test web
         run: pnpm --filter @vigil/web test

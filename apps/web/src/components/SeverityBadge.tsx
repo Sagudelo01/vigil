@@ -1,6 +1,6 @@
 'use client';
 
-import type { Severity } from '@vigil/core';
+import type { Severity } from '@sagudelo01/vigil';
 import { useI18n } from '@/i18n';
 
 const STYLES: Record<Severity, string> = {

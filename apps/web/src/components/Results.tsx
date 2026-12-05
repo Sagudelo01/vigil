@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { Severity } from '@vigil/core';
+import type { Severity } from '@sagudelo01/vigil';
 import type { AnalyzeResponse } from '@/lib/types';
 import { useI18n } from '@/i18n';
 import { SeverityBadge } from './SeverityBadge';

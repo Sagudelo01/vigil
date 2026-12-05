@@ -1,5 +1,5 @@
 {
-  "name": "@vigil/core",
+  "name": "@sagudelo01/vigil",
   "version": "0.1.0",
   "description": "Static analysis for JavaScript and TypeScript focused on security and bug patterns",
   "license": "MIT",
@@ -12,13 +12,27 @@
     "vigil": "./dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sagudelo01/vigil.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/Sagudelo01/vigil#readme",
+  "bugs": {
+    "url": "https://github.com/Sagudelo01/vigil/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsup",
@@ -27,7 +41,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "pnpm build"
   },
   "keywords": [
     "static-analysis",
@@ -35,7 +50,9 @@
     "security",
     "sast",
     "typescript",
-    "sarif"
+    "javascript",
+    "sarif",
+    "cli"
   ],
   "dependencies": {
     "commander": "^12.1.0",

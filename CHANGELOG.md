@@ -42,7 +42,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Restructured the project into a pnpm workspace with `packages/core` and
-  `apps/web`. The published core package is now `@vigil/core`; the `vigil`
+  `apps/web`. The published core package is now `@sagudelo01/vigil`; the `vigil`
   command-line tool is unchanged.
 - Updated CI to lint, typecheck, test, and build both packages.
 

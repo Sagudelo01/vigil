@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import { Results } from '@/components/Results';
 import type { AnalyzeResponse } from '@/lib/types';
 import { renderWithI18n as render } from '../render';

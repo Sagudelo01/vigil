@@ -1,4 +1,4 @@
-import { analyzeContent, rules, type SourceInput } from '@vigil/core';
+import { analyzeContent, rules, type SourceInput } from '@sagudelo01/vigil';
 import type { AnalyzeResponse, RuleMeta } from './types';
 
 const RULE_CATALOG: RuleMeta[] = rules.map((rule) => ({

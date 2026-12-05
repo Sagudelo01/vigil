@@ -1,4 +1,4 @@
-import type { SourceInput } from '@vigil/core';
+import type { SourceInput } from '@sagudelo01/vigil';
 import { LIMITS, hasSourceExtension } from './limits';
 
 export type GithubErrorCode =

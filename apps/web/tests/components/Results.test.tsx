@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithI18n as render } from '../render';
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import { Results } from '@/components/Results';
 import type { AnalyzeResponse } from '@/lib/types';
 

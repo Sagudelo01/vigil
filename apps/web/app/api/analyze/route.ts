@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import type { SourceInput } from '@vigil/core';
+import type { SourceInput } from '@sagudelo01/vigil';
 import { analyzeRequestSchema } from '@/lib/schema';
 import { fetchRepoSources, GithubError, type GithubErrorCode } from '@/lib/github';
 import { checkRateLimit } from '@/lib/rate-limit';

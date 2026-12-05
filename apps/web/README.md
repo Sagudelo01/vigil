@@ -1,14 +1,14 @@
 # @vigil/web
 
 The web interface for Vigil, built with Next.js (App Router), TypeScript, and
-Tailwind CSS. It reuses `@vigil/core` for all analysis.
+Tailwind CSS. It reuses `@sagudelo01/vigil` for all analysis.
 
 ## Development
 
 From the repository root:
 
 ```bash
-pnpm --filter @vigil/core build
+pnpm --filter @sagudelo01/vigil build
 pnpm --filter @vigil/web dev
 ```
 

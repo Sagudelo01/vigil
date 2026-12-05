@@ -1,4 +1,4 @@
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import type { Lang } from './dictionary';
 
 interface RuleText {

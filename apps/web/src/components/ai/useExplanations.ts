@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import { useI18n } from '@/i18n';
 import type { AiErrorCode } from '@/lib/ai/errors';
 import type { Explanation } from '@/lib/ai/schema';

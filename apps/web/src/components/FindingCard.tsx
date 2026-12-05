@@ -1,6 +1,6 @@
 'use client';
 
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import { translateFinding, useI18n } from '@/i18n';
 import { SeverityBadge } from './SeverityBadge';
 import { CodeViewer } from './CodeViewer';

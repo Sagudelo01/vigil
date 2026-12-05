@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Finding } from '@vigil/core';
+import type { Finding } from '@sagudelo01/vigil';
 import { translateFinding } from '@/i18n/rules';
 
 const finding: Finding = {

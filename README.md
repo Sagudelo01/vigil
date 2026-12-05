@@ -100,7 +100,7 @@ offending line.
 Run it locally from the repository root:
 
 ```bash
-pnpm --filter @vigil/core build
+pnpm --filter @sagudelo01/vigil build
 pnpm --filter @vigil/web dev
 ```
 
