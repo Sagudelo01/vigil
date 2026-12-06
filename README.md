@@ -1,6 +1,8 @@
 # Vigil
 
 [![CI](https://github.com/Sagudelo01/vigil/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagudelo01/vigil/actions/workflows/ci.yml)
+[![Vigil self-scan](https://github.com/Sagudelo01/vigil/actions/workflows/vigil.yml/badge.svg)](https://github.com/Sagudelo01/vigil/actions/workflows/vigil.yml)
+[![npm](https://img.shields.io/npm/v/@sagudelo01/vigil.svg)](https://www.npmjs.com/package/@sagudelo01/vigil)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Vigil is a static analyzer for JavaScript and TypeScript. It reads source
