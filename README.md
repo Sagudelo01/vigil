@@ -152,6 +152,48 @@ Privacy and safety:
   rate limit, with clear errors for an invalid key, rate limiting, network
   failures, or a missing model.
 
+## GitHub Action
+
+Vigil ships a reusable action that runs the published CLI in CI.
+
+```yaml
+name: Vigil
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  vigil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Sagudelo01/vigil@v1
+        with:
+          path: src
+          format: sarif
+          fail-on: error
+          upload-sarif: true
+```
+
+Inputs:
+
+| Input          | Default       | Description                                      |
+| -------------- | ------------- | ------------------------------------------------ |
+| `path`         | `.`           | File or directory to analyze.                    |
+| `format`       | `sarif`       | `json` or `sarif`.                               |
+| `fail-on`      | `error`       | Lowest severity that fails the run.              |
+| `version`      | `latest`      | Version of `@sagudelo01/vigil` to run.           |
+| `upload-sarif` | `false`       | Upload the SARIF result to GitHub code scanning. |
+| `sarif-file`   | `vigil.sarif` | Path where the SARIF result is written.          |
+
+Set `upload-sarif: true` with `format: sarif` to send findings to the
+repository's Security tab; it needs `security-events: write`, shown above.
+
 ## Rules
 
 | Id                     | Default severity | Description                                         |

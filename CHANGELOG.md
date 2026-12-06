@@ -8,6 +8,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Published the CLI to npm as `@sagudelo01/vigil`, runnable with
+  `npx @sagudelo01/vigil analyze .`.
+- Reusable GitHub Action (`action.yml`) that runs the published CLI with
+  `path`, `format`, and `fail-on` inputs and can upload SARIF to code scanning.
+
 - Optional AI explanations in the web app (bring your own key). Choose a
   provider (Gemini, Groq, OpenRouter, DeepSeek, Qwen, OpenAI, or Anthropic),
   model, and key, then explain a finding or all findings. Each answer gives the
