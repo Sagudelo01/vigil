@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: 'Vigil',
     description: DESCRIPTION,
     url: '/',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Vigil analysis interface' }],
+    images: [{ url: '/og-v2.png', width: 1200, height: 630, alt: 'Vigil analysis interface' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Vigil',
     description: DESCRIPTION,
-    images: ['/og.png'],
+    images: ['/og-v2.png'],
   },
 };
 
